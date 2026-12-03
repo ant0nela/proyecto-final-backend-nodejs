@@ -2,7 +2,7 @@ import express from "express";
 import http from "node:http";
 import cors from "cors";
 import bodyParser from "body-parser";
-import rutasProductos from "./src/routes/products.routes.js";
+import productsRouter from './src/routes/products.routes.js';
 import authRouter from './src/routes/auth.routes.js';
 
 const app = express();
@@ -19,7 +19,7 @@ app.use((req, res, next) => {
 })
 
 app.use('/auth', authRouter);
-app.use("/api", rutasProductos);
+app.use("/api", productsRouter);
 
 app.get("/bienvenida", (req, res) => {
     res.type("html").send(`
@@ -31,7 +31,7 @@ app.get("/bienvenida", (req, res) => {
     `);
 });
 
-app.get("/usuarios", (req, res) => {
+app.get("/users", (req, res) => {
     res.json([
         { id: 1, nombre: "Ana" },
         { id: 2, nombre: "Luis" }
@@ -46,7 +46,7 @@ app.use((req, res, next) => {
     //console.log("test")
     res.status(404).json({
         error: "404 ruta no encontrada",
-        mensaje: `el recurso ${req.url} no existe`
+        mensaje: `El recurso ${req.url} no existe`
     })
 })
 
