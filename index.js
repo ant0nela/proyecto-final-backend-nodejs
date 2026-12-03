@@ -1,4 +1,5 @@
 import express from "express";
+import http from "node:http";
 import cors from "cors";
 import bodyParser from "body-parser";
 import rutasProductos from "./src/routes/products.routes.js";
@@ -21,7 +22,7 @@ app.use('/auth', authRouter);
 app.use("/api", rutasProductos);
 
 app.use((req, res, next) => {
-    //console.log("test 2")
+    //console.log("test")
     res.status(404).json({
         error: "404 ruta no encontrada",
         mensaje: `el recurso ${req.url} no existe`
@@ -30,6 +31,8 @@ app.use((req, res, next) => {
 
 const PORT = 3000;
 
-app.listen(PORT, () => {
+const server = http.createServer(app);
+
+server.listen(PORT, () => {
     console.log(`Servidor en http://localhost:${PORT}`);
 });
