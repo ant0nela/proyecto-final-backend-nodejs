@@ -21,6 +21,27 @@ app.use((req, res, next) => {
 app.use('/auth', authRouter);
 app.use("/api", rutasProductos);
 
+app.get("/bienvenida", (req, res) => {
+    res.type("html").send(`
+        <!DOCTYPE html>
+        <html lang="es">
+            <head><meta charset="UTF-8"><title>Bienvenida</title></head>
+            <body><h1>¡Bienvenido/a!</h1></body>
+        </html>
+    `);
+});
+
+app.get("/usuarios", (req, res) => {
+    res.json([
+        { id: 1, nombre: "Ana" },
+        { id: 2, nombre: "Luis" }
+    ]);
+});
+
+app.get("/ping", (req, res) => {
+    res.type("text/plain").send("/pong");
+});
+
 app.use((req, res, next) => {
     //console.log("test")
     res.status(404).json({
