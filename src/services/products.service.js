@@ -1,30 +1,27 @@
-// products.service.js
-const products = [
-    {
-    id: 1,
-    name: 'Producto 1',
-    price: 1000
-    },
-    {
-    id: 2,
-    name: 'Producto 2',
-    price: 2000
-    },
-]
+import { buscarPorConsulta, crearProducto, eliminarProducto, obtenerPorId, obtenerProductos } from "../models/products.models.js";
 
-export const getAllProducts = () => {
-    return products;
-};
-    export const getProductById = async (id) => {
-    return products.find(product => product.id == id);
-};
-export const createProduct = async (productData) => {
-    const newProduct = {
-    id: products.length + 1,
-    name: productData.name,
-    price: productData.price
-    };
-products.push(newProduct);
+export const getAllProductsService = async (category) => {
+    if(category){
+        const products_q = await buscarPorConsulta(category)
+        return products_q
+    }else{
+      const products = await obtenerProductos();
+      console.log(products)
+      return products
+    }
+}
 
-return newProduct;
-};
+export const getProductService = async (id) => {
+  const product = await obtenerPorId(id)
+  return product
+}
+
+export const createProductService = async (product) => {
+  const new_product = await crearProducto(product);
+  return new_product;
+}
+
+export const deleteProductService = async (id) => {
+  const id_eliminado = await eliminarProducto(id);
+  return id_eliminado;
+}
