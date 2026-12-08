@@ -68,6 +68,7 @@ Antes de iniciar, asegurate de contar con:
    JWT_SECRET=supersecretkey
    JWT_EXPIRES_IN=8h
    CORS_ORIGIN=http://localhost:5173
+   API_BASE_URL=http://localhost:3000
    ```
 
 ## Configuración del proyecto
@@ -86,6 +87,17 @@ Las configuraciones base se manejan con variables de entorno para facilitar el d
 - `JWT_SECRET`: clave privada para firmar tokens
 - `JWT_EXPIRES_IN`: duración del token
 - `CORS_ORIGIN`: origen permitido para peticiones cross-origin
+- `API_BASE_URL`: URL base del backend que consume el front. Si se deja vacío, usa el mismo origen.
+
+## Front de demostración
+
+El catálogo está disponible en `http://localhost:3000` luego de ejecutar `npm start`.
+El front consume `GET /api/products`, `GET /api/products?category=...` y `GET /api/products/:id`.
+Para conectarlo a otro backend, configurá `API_BASE_URL` en `.env`; por ejemplo:
+
+```env
+API_BASE_URL=https://mi-api.example.com
+```
 
 ## Scripts disponibles
 

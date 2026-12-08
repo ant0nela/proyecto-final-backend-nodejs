@@ -1,4 +1,4 @@
-import { buscarPorConsulta, crearProducto, eliminarProducto, obtenerPorId, obtenerProductos } from "../models/products.models.js";
+import { buscarPorConsulta, crearProducto, eliminarProducto, obtenerPorId, obtenerProductos } from "../models/product.models.js";
 
 export const getAllProductsService = async (category) => {
     if(category){

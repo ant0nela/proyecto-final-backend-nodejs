@@ -1,9 +1,9 @@
+import 'dotenv/config';
 import express from "express";
 import http from "node:http";
 import cors from "cors";
 import bodyParser from "body-parser";
 import productsRouter from './src/routes/products.routes.js';
-import authRouter from './src/routes/auth.routes.js';
 
 const app = express();
 
@@ -18,7 +18,15 @@ app.use((req, res, next) => {
     next();
 })
 
-app.use('/auth', authRouter);
+app.get('/config.js', (req, res) => {
+    res
+        .type('application/javascript')
+        .set('Cache-Control', 'no-store')
+        .send(`window.APP_CONFIG = ${JSON.stringify({ apiBaseUrl: process.env.API_BASE_URL ?? '' })};`);
+});
+
+app.use(express.static('public'));
+
 app.use("/api", productsRouter);
 
 app.get("/bienvenida", (req, res) => {

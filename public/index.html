@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Tienda | Proyecto Integrador Final</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/config.js"></script>
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Tienda, inicio">
+            <span class="brand-mark" aria-hidden="true">T</span>
+            <span>tienda<span class="brand-dot">.</span></span>
+        </a>
+        <span class="header-note">Catálogo de productos</span>
+    </header>
+
+    <main class="page">
+        <section class="intro">
+            <p class="eyebrow">Nuestra selección</p>
+            <h1>Encontrá tu próximo favorito</h1>
+            <p class="intro-copy">Explorá los productos disponibles y consultá su precio y stock.</p>
+        </section>
+
+        <section class="filters" aria-label="Buscar productos">
+            <form id="category-form" class="filter-form">
+                <label for="category-input">Filtrar por categoría</label>
+                <div class="input-row">
+                    <input id="category-input" name="category" type="search" placeholder="Ej.: accesorios">
+                    <button class="button button-primary" type="submit">Filtrar</button>
+                </div>
+            </form>
+
+            <form id="id-form" class="filter-form">
+                <label for="id-input">Buscar por ID</label>
+                <div class="input-row">
+                    <input id="id-input" name="id" type="search" placeholder="Ingresá el ID del producto" required>
+                    <button class="button button-primary" type="submit">Buscar</button>
+                </div>
+            </form>
+
+            <button id="all-products" class="button button-secondary" type="button">Ver todos</button>
+        </section>
+
+        <section class="catalog" aria-label="Catálogo">
+            <div class="catalog-heading">
+                <h2 id="catalog-title">Todos los productos</h2>
+                <p id="status" role="status" aria-live="polite">Cargando productos...</p>
+            </div>
+            <div id="products" class="product-grid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Catálogo de demostración · Datos provistos por la API</p>
+    </footer>
+</body>
+</html>
