@@ -1,9 +1,17 @@
 import jwt from 'jsonwebtoken';
-import 'dotenv/config';
-const secret_key = process.env.JWT_SECRET_KEY;
 
 export const generateToken = (userData) => {
-    const user = {id: userData.id, email: userData.email};
-    const expiration = { expiresIn: '1h' };
-    return jwt.sign(user, secret_key, expiration);
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+        throw new Error('JWT_SECRET no está configurado.');
+    }
+
+    return jwt.sign(
+        {
+            id: userData.id,
+            tokenVersion: userData.tokenVersion,
+        },
+        secret,
+        { expiresIn: process.env.JWT_EXPIRES_IN || '1d' },
+    );
 }

@@ -1,4 +1,4 @@
-import { buscarPorConsulta, crearProducto, eliminarProducto, obtenerPorId, obtenerProductos } from "../models/product.models.js";
+import { actualizarProducto, buscarPorConsulta, crearProducto, eliminarProducto, obtenerPorId, obtenerProductos } from "../models/product.models.js";
 
 export const getAllProductsService = async (category) => {
     if(category){
@@ -19,6 +19,10 @@ export const getProductService = async (id) => {
 export const createProductService = async (product) => {
   const new_product = await crearProducto(product);
   return new_product;
+}
+
+export const updateProductService = async (id, changes) => {
+  return await actualizarProducto(id, changes);
 }
 
 export const deleteProductService = async (id) => {

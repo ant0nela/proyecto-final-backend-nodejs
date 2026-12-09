@@ -1,12 +1,12 @@
-const express = require('express');
-const authController = require('../controllers/auth.controller');
-const { verifyToken } = require('../middlewares/auth.middleware');
+import express from 'express';
+import { getCurrentUser, login, logout, register } from '../controllers/auth.controller.js';
+import { verifyToken } from '../middlewares/authentication.js';
 
 const router = express.Router();
 
-router.post('/register', authController.register);
-router.post('/login', authController.login);
-router.post('/logout', verifyToken, authController.logout);
-router.get('/me', verifyToken, authController.getCurrentProfile);
+router.post('/register', register);
+router.post('/login', login);
+router.post('/logout', verifyToken, logout);
+router.get('/me', verifyToken, getCurrentUser);
 
-module.exports = router;
+export default router;

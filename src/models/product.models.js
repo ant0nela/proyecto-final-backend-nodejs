@@ -47,6 +47,17 @@ export const crearProducto = async (nuevoProducto) => {
   }
 };
 
+export const actualizarProducto = async (idDocumento, cambios) => {
+  try {
+    const docRef = doc(db, "products", idDocumento);
+    await updateDoc(docRef, cambios);
+    return await obtenerPorId(idDocumento);
+  } catch (error) {
+    console.error(`Error actualizando el documento con ID ${idDocumento}:`, error);
+    throw error;
+  }
+};
+
 export const eliminarProducto = async (idDocumento) => {
   try {
     const docRef = doc(db, "products", idDocumento);

@@ -39,7 +39,7 @@ Antes de iniciar, asegurate de contar con:
 1. Cloná el repositorio:
 
    ```bash
-   git clone https://github.com/antonela-testa/proyecto-final-backend-nodejs.git
+   git clone https://github.com/ant0nela/proyecto-final-backend-nodejs.git
    cd proyecto-final-backend-nodejs
    ```
 
@@ -65,8 +65,9 @@ Antes de iniciar, asegurate de contar con:
    DB_NAME=proyecto_final
    DB_USER=postgres
    DB_PASSWORD=postgres
-   JWT_SECRET=supersecretkey
+   JWT_SECRET=replace-with-a-random-secret
    JWT_EXPIRES_IN=8h
+   MONGODB_URI=mongodb://127.0.0.1:27017/proyecto_final
    CORS_ORIGIN=http://localhost:5173
    API_BASE_URL=http://localhost:3000
    ```
@@ -86,8 +87,23 @@ Las configuraciones base se manejan con variables de entorno para facilitar el d
 - `DB_PASSWORD`: contraseña de la base de datos
 - `JWT_SECRET`: clave privada para firmar tokens
 - `JWT_EXPIRES_IN`: duración del token
+- `MONGODB_URI`: cadena de conexión de MongoDB utilizada por autenticación
 - `CORS_ORIGIN`: origen permitido para peticiones cross-origin
 - `API_BASE_URL`: URL base del backend que consume el front. Si se deja vacío, usa el mismo origen.
+
+Para generar un secreto JWT local, usá `openssl rand -base64 32` y guardá el resultado en `JWT_SECRET`.
+MongoDB debe estar disponible para usar los endpoints de autenticación. Si `MONGODB_URI` no está configurado,
+el servidor puede iniciar, pero esos endpoints responden `503 Service Unavailable`.
+
+### Endpoints de autenticación
+
+- `POST /api/auth/register` — recibe `{ "name", "email", "password" }` y registra un usuario.
+- `POST /api/auth/login` — recibe `{ "email", "password" }` y devuelve un token Bearer.
+- `GET /api/auth/me` — devuelve el usuario de la sesión; requiere `Authorization: Bearer <token>`.
+- `POST /api/auth/logout` — invalida los tokens del usuario; requiere `Authorization: Bearer <token>`.
+
+Las contraseñas (8-128 bytes) se almacenan con hash scrypt. El token se invalida al cerrar sesión y debe enviarse en el header
+`Authorization` para acceder a las rutas protegidas de escritura de productos.
 
 ## Front de demostración
 

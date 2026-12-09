@@ -1,9 +1,11 @@
 import express from 'express';
 import { getAllProductsService, getProductService } from '../services/products.services.js';
+import { authentication } from '../middlewares/authentication.js';
+import { createProduct, deleteProduct, updateProduct } from '../controllers/products.controller.js';
 
-const router = express.Router();
+const routes = express.Router();
 
-router.get('/products', async (req, res) => {
+routes.get('/products', async (req, res) => {
     try {
         const category = typeof req.query.category === 'string' ? req.query.category : undefined;
         const products = await getAllProductsService(category);
@@ -14,7 +16,7 @@ router.get('/products', async (req, res) => {
     }
 });
 
-router.get('/products/:id', async (req, res) => {
+routes.get('/products/:id', async (req, res) => {
     try {
         const product = await getProductService(req.params.id);
         if (!product) {
@@ -27,8 +29,10 @@ router.get('/products/:id', async (req, res) => {
     }
 });
 
-router.post('/products', (req, res) => {
-    res.send('Producto creado');
-});
+routes.post('/products', authentication, createProduct);
 
-export default router;
+routes.put('/products/:id', authentication, updateProduct);
+
+routes.delete('/products/:id', authentication, deleteProduct);
+
+export default routes;

@@ -4,6 +4,8 @@ import http from "node:http";
 import cors from "cors";
 import bodyParser from "body-parser";
 import productsRouter from './src/routes/products.routes.js';
+import authRouter from './src/routes/auth.routes.js';
+import { connectDatabase } from './src/data/mongodb.js';
 
 const app = express();
 
@@ -28,6 +30,7 @@ app.get('/config.js', (req, res) => {
 app.use(express.static('public'));
 
 app.use("/api", productsRouter);
+app.use("/api/auth", authRouter);
 
 app.get("/bienvenida", (req, res) => {
     res.type("html").send(`
@@ -57,6 +60,8 @@ app.use((req, res, next) => {
 const PORT = 3000;
 
 const server = http.createServer(app);
+
+void connectDatabase();
 
 server.listen(PORT, () => {
     console.log(`Servidor en http://localhost:${PORT}`);
