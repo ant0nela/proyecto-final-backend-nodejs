@@ -29,6 +29,10 @@ app.get('/config.js', (req, res) => {
 
 app.use(express.static('public'));
 
+app.get('/', (req, res) => {
+    res.redirect(302, '/index.html');
+});
+
 app.use("/api", productsRouter);
 app.use("/api/auth", authRouter);
 
